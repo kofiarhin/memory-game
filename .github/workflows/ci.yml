@@ -23,6 +23,11 @@ jobs:
         with:
           node-version: 22
 
+      - name: Pin npm for CI
+        run: |
+          npm install --global --prefix "$RUNNER_TEMP/memory-game-tools" npm@11.19.1
+          echo "$RUNNER_TEMP/memory-game-tools/bin" >> "$GITHUB_PATH"
+
       - name: Install dependencies
         run: npm install
 

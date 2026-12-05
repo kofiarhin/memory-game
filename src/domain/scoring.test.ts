@@ -7,8 +7,10 @@ describe('calculateRoundScore', () => {
     expect(calculateRoundScore(4)).toBe(160)
     expect(calculateRoundScore(6)).toBe(360)
   })
-  it('returns zero for invalid lengths', () => {
-    expect(calculateRoundScore(0)).toBe(0)
-    expect(calculateRoundScore(Number.NaN)).toBe(0)
-  })
+  it.each([0, -1, 0.5, 1.5, Number.NaN, Infinity, -Infinity])(
+    'returns zero for an invalid sequence length (%s)',
+    (length) => {
+      expect(calculateRoundScore(length)).toBe(0)
+    },
+  )
 })
