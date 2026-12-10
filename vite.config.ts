@@ -9,5 +9,13 @@ export default defineConfig({
     globals: true,
     setupFiles: './src/test/setup.ts',
     css: true,
+    coverage: {
+      provider: 'v8',
+      include: ['src/**/*.{ts,tsx}'],
+      exclude: ['src/**/*.test.{ts,tsx}', 'src/test/**'],
+      reporter: ['text', 'json-summary'],
+      // Verified baseline at 072a005; raise only after measured improvement.
+      thresholds: { lines: 80.98, statements: 78.6, functions: 81.81, branches: 68.83 },
+    },
   },
 })
