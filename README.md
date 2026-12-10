@@ -24,17 +24,17 @@ A responsive visual sequence-memory game where players watch cards appear one at
 ## Run locally
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
 ## Quality checks
 
 ```bash
-npm test
-npm run lint
-npm run build
+npm run quality
 ```
+
+Coverage includes all production TypeScript/TSX under src, excluding test files and test setup. The verified initial floors are lines 80.98%, statements 78.60%, functions 81.81%, branches 68.83%. Raise these floors on verified improvements; do not reduce them to pass CI.
 
 ## Game rules
 
